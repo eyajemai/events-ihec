@@ -1,7 +1,7 @@
 package authentification.ui.frames;
 
-import javax.swing.*;
 import java.awt.*;
+import javax.swing.*;
 
 public class VisitorFrame extends JFrame {
     JPanel mainPanel = new JPanel() {
@@ -54,7 +54,8 @@ public class VisitorFrame extends JFrame {
 
         okButton.addActionListener(e -> {
             dispose();
-            new WelcomeFrame();
+             WelcomeFrame welcomeFrame = new WelcomeFrame();
+             welcomeFrame.setVisible(true);
         });
 
         infoCard.add(okButton);

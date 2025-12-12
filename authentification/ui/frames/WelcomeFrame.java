@@ -2,6 +2,7 @@ package authentification.ui.frames;
 import authentification.ui.components.*;
 import java.awt.*;
 import java.io.File;
+import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 
@@ -180,7 +181,7 @@ public class WelcomeFrame extends JFrame {
                     System.out.println("✓ Logo chargé depuis: " + path);
                     break;
                 }
-            } catch (Exception e) {
+            } catch (IOException | SecurityException e) {
                 // Continuer avec le prochain chemin
             }
         }
@@ -204,11 +205,13 @@ public class WelcomeFrame extends JFrame {
 
     private void openVisitorInterface() {
         dispose();
-        new VisitorFrame();
+        VisitorFrame visitorFrame = new VisitorFrame();
+        visitorFrame.setVisible(true);
     }
 
     private void openLoginInterface() {
         dispose();
-        new LoginFrame();
+        LoginFrame loginFrame = new LoginFrame();
+        loginFrame.setVisible(true);
     }
 }

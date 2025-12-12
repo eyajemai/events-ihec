@@ -63,7 +63,8 @@ public class LoginFrame extends JFrame {
         backButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
         backButton.addActionListener(e -> {
             dispose();
-            new WelcomeFrame();
+             WelcomeFrame welcomeFrame = new WelcomeFrame();
+            welcomeFrame.setVisible(true);
         });
         mainPanel.add(backButton);
 
