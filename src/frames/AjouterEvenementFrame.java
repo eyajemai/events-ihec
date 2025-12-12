@@ -233,6 +233,15 @@ public class AjouterEvenementFrame extends JFrame {
         panel.setAlignmentX(Component.LEFT_ALIGNMENT);
         panel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 50));
         
+        // Bouton Retour vers le Dashboard
+        JButton btnRetour = createButton("← Retour", new Color(107, 114, 128), 
+                                         new Color(75, 85, 99));
+        btnRetour.addActionListener(e -> {
+            dispose();
+            DashboardFrame dash = new DashboardFrame(gestionnaireEvenements);
+            dash.setVisible(true);
+        });
+
         // Bouton Annuler
         JButton btnAnnuler = createButton("Annuler", new Color(107, 114, 128), 
                                           new Color(75, 85, 99));
@@ -243,6 +252,7 @@ public class AjouterEvenementFrame extends JFrame {
                                           new Color(5, 150, 105));
         btnAjouter.addActionListener(e -> ajouterEvenement());
         
+        panel.add(btnRetour);
         panel.add(btnAnnuler);
         panel.add(btnAjouter);
         

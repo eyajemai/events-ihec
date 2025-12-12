@@ -13,7 +13,7 @@ import services.gestionnaire;
  * Classe fille de JFrame
  */
 public class LoginFrame extends JFrame {
-    private Authentication auth;
+    private final Authentication auth;
     private ModernTextField usernameField;
     private ModernPasswordField passwordField;
     private JLabel statusLabel;

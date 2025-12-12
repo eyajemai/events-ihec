@@ -40,6 +40,27 @@ public class SupprimerFrame extends JFrame {
         setContentPane(new GradientBackgroundPanel());
         setLayout(new BorderLayout(20, 20));
         
+        // Top bar with Retour button
+        JPanel topBar = new JPanel(new BorderLayout());
+        topBar.setBackground(BACKGROUND_COLOR);
+        topBar.setBorder(BorderFactory.createEmptyBorder(8, 12, 8, 12));
+
+        JButton retourBtn = new JButton("← Retour");
+        retourBtn.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        retourBtn.setBackground(new Color(255,255,255,30));
+        retourBtn.setForeground(TEXT_COLOR);
+        retourBtn.setBorderPainted(false);
+        retourBtn.setFocusPainted(false);
+        retourBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        retourBtn.addActionListener(e -> {
+            dispose();
+            DashboardFrame dash = new DashboardFrame(gestionnaireEvenements);
+            dash.setVisible(true);
+        });
+
+        topBar.add(retourBtn, BorderLayout.WEST);
+        add(topBar, BorderLayout.NORTH);
+        
         // Panel principal
         JPanel mainPanel = new JPanel();
         mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));

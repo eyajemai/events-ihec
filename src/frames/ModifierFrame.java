@@ -57,6 +57,27 @@ public class ModifierFrame extends JFrame {
         setContentPane(new GradientBackgroundPanel());
         setLayout(new BorderLayout(20, 20));
         
+        // Top bar with Retour button
+        JPanel topBar = new JPanel(new BorderLayout());
+        topBar.setBackground(BACKGROUND_COLOR);
+        topBar.setBorder(BorderFactory.createEmptyBorder(8, 12, 8, 12));
+
+        JButton retourBtn = new JButton("← Retour");
+        retourBtn.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        retourBtn.setBackground(new Color(255,255,255,30));
+        retourBtn.setForeground(TEXT_COLOR);
+        retourBtn.setBorderPainted(false);
+        retourBtn.setFocusPainted(false);
+        retourBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        retourBtn.addActionListener(e -> {
+            dispose();
+            DashboardFrame dash = new DashboardFrame(gestionnaireEvenements);
+            dash.setVisible(true);
+        });
+
+        topBar.add(retourBtn, BorderLayout.WEST);
+        add(topBar, BorderLayout.NORTH);
+        
         // Panel principal avec scroll
         JPanel mainPanel = new JPanel();
         mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
@@ -298,17 +319,26 @@ public class ModifierFrame extends JFrame {
         panel.setBackground(BACKGROUND_COLOR);
         panel.setAlignmentX(Component.LEFT_ALIGNMENT);
         panel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 50));
-        
+        // Bouton Retour vers le Dashboard
+        JButton btnRetour = createButton("← Retour", new Color(107, 114, 128), 
+                                         new Color(75, 85, 99));
+        btnRetour.addActionListener(e -> {
+            dispose();
+            DashboardFrame dash = new DashboardFrame(gestionnaireEvenements);
+            dash.setVisible(true);
+        });
+
         // Bouton Annuler
         JButton btnAnnuler = createButton("Annuler", new Color(107, 114, 128), 
                                           new Color(75, 85, 99));
         btnAnnuler.addActionListener(e -> dispose());
-        
+
         // Bouton Modifier
         JButton btnModifier = createButton("Modifier l'événement", SUCCESS_COLOR, 
                                           new Color(5, 150, 105));
         btnModifier.addActionListener(e -> modifierEvenement());
-        
+
+        panel.add(btnRetour);
         panel.add(btnAnnuler);
         panel.add(btnModifier);
         
