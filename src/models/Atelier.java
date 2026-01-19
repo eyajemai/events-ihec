@@ -23,9 +23,11 @@ public class Atelier extends Evenement {
     public void setNiveau(String niveau) {
         this.niveau = niveau;
     }
+    @Override
     public void afficherDetails(){
         System.out.println("Atelier de niveau: " + niveau + " nécessitant le matériel suivant: " + materielNecessaire + ".");
     }
+    @Override
     public boolean necessiteInscription(){
         return true; // car un atelier nécessite d'inscription
     }

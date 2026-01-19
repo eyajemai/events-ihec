@@ -22,9 +22,11 @@ public class Conference extends Evenement{
     public void setDomaine(String domaine) {
         this.domaine = domaine;
     }
+    @Override
    public void afficherDetails(){
         System.out.println("Conférence donnée par: " + intervenant + " dans le domaine de: " + domaine + ".");
     }
+    @Override
     public boolean necessiteInscription(){
         return true; // car une conférence nécessite d'inscription
     }
