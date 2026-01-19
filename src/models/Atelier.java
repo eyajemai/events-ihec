@@ -5,9 +5,9 @@ public class Atelier extends Evenement {
     private String niveau; // débutant, intermédiaire, avancé
     public Atelier(String nomEvenement, String heureDebut, String heureFin, String lieu, String description,
             int capaciteMax, int nbreInscrits, String typeEvenement, String organisateur, String statut, float prix,
-            String date, String materielNecessaire, String niveau) {
-        super(nomEvenement, heureDebut, heureFin, lieu, description, capaciteMax, nbreInscrits, "Atelier",
-                organisateur, "complet", prix, date);
+             String date, String materielNecessaire, String niveau) {
+        super(nomEvenement, heureDebut, heureFin, lieu, description, capaciteMax, nbreInscrits, typeEvenement,
+                organisateur, statut, prix, date);
         this.materielNecessaire = materielNecessaire;
         this.niveau = niveau;
     }

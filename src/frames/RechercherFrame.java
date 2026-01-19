@@ -1,5 +1,6 @@
 package frames;
 
+import authentification.ui.frames.VisitorFrame;
 import java.awt.*;
 import javax.swing.*;
 import models.*;
@@ -14,6 +15,7 @@ public class RechercherFrame extends JFrame {
     // ========== ENCAPSULATION ==========
     // Attributs privés : les données sont protégées et accessibles uniquement via cette classe
     private gestionnaire gestionnaireEvenements;  // Référence au gestionnaire (service métier)
+    private boolean isVisitorMode;  // NOUVEAU : pour savoir si c'est un visiteur ou admin
     
     // Couleurs du thème
     private final Color BACKGROUND_COLOR = new Color(240, 242, 245);
@@ -30,11 +32,23 @@ public class RechercherFrame extends JFrame {
     private JButton btnRechercher;
     
     /**
-     * Constructeur : injection de dépendance du gestionnaire
+     * Constructeur pour Admin/Dashboard : injection de dépendance du gestionnaire
      * @param gestionnaire - Service de gestion des événements
      */
     public RechercherFrame(gestionnaire gestionnaire) {
-        this.gestionnaireEvenements = gestionnaire;  // Association avec le gestionnaire
+        this.gestionnaireEvenements = gestionnaire;
+        this.isVisitorMode = false;  // Mode Admin par défaut
+        initializeUI();
+    }
+    
+    /**
+     * NOUVEAU Constructeur pour Visiteur avec flag
+     * @param gestionnaire - Service de gestion des événements
+     * @param isVisitor - true si appelé depuis VisitorFrame
+     */
+    public RechercherFrame(gestionnaire gestionnaire, boolean isVisitor) {
+        this.gestionnaireEvenements = gestionnaire;
+        this.isVisitorMode = isVisitor;
         initializeUI();
     }
     
@@ -64,8 +78,16 @@ public class RechercherFrame extends JFrame {
         retourBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
         retourBtn.addActionListener(e -> {
             dispose();
-            DashboardFrame dash = new DashboardFrame(gestionnaireEvenements);
-            dash.setVisible(true);
+            // CHANGEMENT ICI : Vérifier le mode
+            if (isVisitorMode) {
+                // Si visiteur, retourner vers VisitorFrame
+                VisitorFrame visitorFrame = new VisitorFrame(gestionnaireEvenements);
+                visitorFrame.setVisible(true);
+            } else {
+                // Si admin, retourner vers DashboardFrame
+                DashboardFrame dash = new DashboardFrame(gestionnaireEvenements);
+                dash.setVisible(true);
+            }
         });
 
         topBar.add(retourBtn, BorderLayout.WEST);
@@ -278,7 +300,7 @@ public class RechercherFrame extends JFrame {
         
         StringBuilder details = new StringBuilder();
         details.append("✅ Événement trouvé !\n");
-        details.append("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n");
+        details.append("════════════════════════════════════════\n\n");
         
         // ========== ENCAPSULATION ==========
         // On accède aux attributs via les getters (méthodes publiques)
@@ -301,7 +323,7 @@ public class RechercherFrame extends JFrame {
         // Récupération des informations spécifiques selon le type réel de l'objet
         String typeSpecifique = getInformationsSpecifiques(evt);
         if (!typeSpecifique.isEmpty()) {
-            details.append("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n");
+            details.append("════════════════════════════════════════\n");
             details.append(typeSpecifique);
         }
         
@@ -345,7 +367,7 @@ public class RechercherFrame extends JFrame {
             
         } else if (type.equals("Evenement social")) {
             // Cast vers EvenementSocial pour accéder aux attributs spécifiques
-            EvenementSocial social = (EvenementSocial) evt;  // DOWNCASTING
+            evenementSocial social = (evenementSocial) evt;  // DOWNCASTING
             info.append("🎉 INFORMATIONS ÉVÉNEMENT SOCIAL\n\n");
             // ENCAPSULATION : Accès via getters
             info.append("Thème : ").append(social.getTheme()).append("\n");
@@ -354,32 +376,4 @@ public class RechercherFrame extends JFrame {
         
         return info.toString();
     }
-} 
-
-/*
- * ========================================
- * RÉSUMÉ DES CONCEPTS POO UTILISÉS :
- * ========================================
- * 
- * 1. ENCAPSULATION :
- *    - Attributs privés (private gestionnaire, txtRecherche, etc.)
- *    - Accès aux données via getters (getNomEvenement(), getLieu(), etc.)
- *    - Méthodes privées qui cachent la complexité (initializeUI(), createSearchPanel(), etc.)
- * 
- * 2. HÉRITAGE :
- *    - Conference, Atelier, EvenementSocial héritent d'Evenement
- *    - On utilise les méthodes de la classe mère (getNomEvenement, getDateEvenement, etc.)
- * 
- * 3. POLYMORPHISME :
- *    - Variable de type Evenement qui peut contenir Conference, Atelier ou EvenementSocial
- *    - Downcasting pour accéder aux attributs spécifiques des classes filles
- *    - Méthode consulterEvenement() retourne un Evenement (type générique)
- * 
- * 4. ABSTRACTION :
- *    - Le gestionnaire abstrait la logique de recherche
- *    - On n'a pas besoin de savoir comment le gestionnaire recherche, on l'utilise simplement
- * 
- * 5. ASSOCIATION :
- *    - RechercherFrame est associé à gestionnaire (composition)
- *    - Le frame utilise les services du gestionnaire
- */
+}

@@ -1,10 +1,10 @@
 package models;
 
-public class EvenementSocial extends Evenement {
+public class evenementSocial extends Evenement {
     private String theme;
     private String refreshments;
     
-    public EvenementSocial(String nomEvenement, String heureDebut, String heureFin, String lieu,
+    public evenementSocial(String nomEvenement, String heureDebut, String heureFin, String lieu,
             String description, int capaciteMax, int nbreInscrits, String typeEvenement, String organisateur,
             String statut, float prix, String date, String theme, String refreshments) {
         super(nomEvenement, heureDebut, heureFin, lieu, description, capaciteMax, nbreInscrits, 
@@ -13,7 +13,7 @@ public class EvenementSocial extends Evenement {
         this.refreshments = refreshments;
     }
 
-    public EvenementSocial() {
+    public evenementSocial() {
         super();
     }
 

@@ -1,7 +1,7 @@
 package frames;
+import authentification.ui.frames.LoginFrame;
 import java.awt.*;
 import javax.swing.*;
-import authentification.ui.frames.LoginFrame;
 import services.gestionnaire;
 
 public class DashboardFrame extends JFrame {
@@ -47,7 +47,7 @@ public class DashboardFrame extends JFrame {
         logoutBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
         logoutBtn.addActionListener(e -> {
             dispose();
-            new LoginFrame();
+           new LoginFrame(gestionnaireEvenements);
         });
 
         topBar.add(logoutBtn, BorderLayout.WEST);

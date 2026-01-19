@@ -7,8 +7,7 @@ public class Conference extends Evenement{
             int capaciteMax, int nbreInscrits, String typeEvenement, String organisateur, String statut, float prix,
             String date, String intervenant, String domaine) {
         super(nomEvenement, heureDebut, heureFin, lieu, description, capaciteMax, nbreInscrits, "Conférence",
-                organisateur, "ouvert", prix, date);
-        this.intervenant = intervenant;
+        organisateur, statut, prix, date);
         this.domaine = domaine;
             }
     public String getIntervenant() {

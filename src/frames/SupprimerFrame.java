@@ -302,7 +302,7 @@ public class SupprimerFrame extends JFrame {
             info.append("Matériel nécessaire : ").append(atelier.getMaterielNecessaire()).append("\n");
             
         } else if (type.equals("Evenement social")) {
-            EvenementSocial social = (EvenementSocial) evt;
+            evenementSocial social = (evenementSocial) evt;
             info.append("🎉 INFORMATIONS ÉVÉNEMENT SOCIAL\n\n");
             info.append("Thème : ").append(social.getTheme()).append("\n");
             info.append("Rafraîchissements : ").append(social.getRefreshments()).append("\n");

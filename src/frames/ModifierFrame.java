@@ -447,7 +447,7 @@ public class ModifierFrame extends JFrame {
             txtMateriel.setText(atelier.getMaterielNecessaire());
             comboNiveau.setSelectedItem(atelier.getNiveau());
         } else if (type.equals("Evenement social")) {
-            EvenementSocial social = (EvenementSocial) evt;
+            evenementSocial social = (evenementSocial) evt;
             txtTheme.setText(social.getTheme());
             txtRefreshments.setText(social.getRefreshments());
         }
@@ -485,7 +485,7 @@ public class ModifierFrame extends JFrame {
                     "✅ Événement modifié avec succès !", 
                     "Succès", 
                     JOptionPane.INFORMATION_MESSAGE);
-                dispose();
+                //dispose();
             } else {
                 JOptionPane.showMessageDialog(this, 
                     "❌ Impossible de modifier l'événement.", 
@@ -549,7 +549,7 @@ public class ModifierFrame extends JFrame {
                 return null;
             }
             
-            return new EvenementSocial(nom, heureDebut, heureFin, lieu, description, 
+            return new evenementSocial(nom, heureDebut, heureFin, lieu, description, 
                                        capacite, inscrits, type, organisateur, statut, prix, date,
                                        theme, refreshments);
         } else {

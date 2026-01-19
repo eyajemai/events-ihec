@@ -378,7 +378,7 @@ public class AjouterEvenementFrame extends JFrame {
                 return null;
             }
             
-            return new EvenementSocial(nom, heureDebut, heureFin, lieu, description, 
+            return new evenementSocial(nom, heureDebut, heureFin, lieu, description, 
                                        capacite, inscrits, type, organisateur, statut, prix, date,
                                        theme, refreshments);
         } else {

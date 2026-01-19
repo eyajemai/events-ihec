@@ -1,5 +1,5 @@
 package models;
-
+// classe abstraite pour imposer aux classes filles d'implementer les memes methodes abstraites de la classe mere
     public abstract class Evenement {
     protected String nomEvenement;
     protected String heureDebut;
